@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Shristi 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.slide.active {
+    display: block;
+}
+
+img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid white;
+    margin-top: 20px;
+}
+
+p {
+    font-size: 20px;
+    margin: 25px;
+}
+
+input {
+    margin-top: 12px;
+    color: white;
+}
+
+button {
+    position: fixed;
+    bottom: 20px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4f81;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#prev { left: 20px; }
+#next { right: 20px; }
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+    <h1>🎂 Happy Birthday 🎂</h1>
+    <h2>Dear Shristi 💕</h2>
+    <img id="img1" src="https://via.placeholder.com/260">
+    <br>
+    <input type="file" accept="image/*" onchange="loadImage(event,1)">
+    <p contenteditable="true">
+        Your smile has a magic that can brighten even the dullest day 💖  
+        You make life feel warmer just by being you ✨
+    </p>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+    <img id="img2" src="https://via.placeholder.com/260">
+    <br>
+    <input type="file" accept="image/*" onchange="loadImage(event,2)">
+    <p contenteditable="true">
+        Every moment spent with you becomes a beautiful memory 🌸  
+        You are truly one of a kind, Shristi 💫
+    </p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+    <img id="img3" src="https://via.placeholder.com/260">
+    <br>
+    <input type="file" accept="image/*" onchange="loadImage(event,3)">
+    <p contenteditable="true">
+        May your life always be filled with happiness, love, and success 💕  
+        You deserve all the beautiful things this world can offer 🌍
+    </p>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+    <img id="img4" src="https://via.placeholder.com/260">
+    <br>
+    <input type="file" accept="image/*" onchange="loadImage(event,4)">
+    <p contenteditable="true">
+        Keep smiling, keep dreaming, and keep being the wonderful person you are 🌷  
+        Never forget how special you are 💖
+    </p>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+    <img id="img5" src="https://via.placeholder.com/260">
+    <br>
+    <input type="file" accept="image/*" onchange="loadImage(event,5)">
+    <p contenteditable="true">
+        This birthday is just another reminder of how lucky the world is to have you 🎁  
+        Stay happy always, Shristi ❤️
+    </p>
+</div>
+
+<button id="prev" onclick="changeSlide(-1)">⬅ Prev</button>
+<button id="next" onclick="changeSlide(1)">Next ➡</button>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+
+function changeSlide(direction) {
+    slides[current].classList.remove('active');
+    current = (current + direction + slides.length) % slides.length;
+    slides[current].classList.add('active');
+}
+
+function loadImage(event, num) {
+    document.getElementById('img' + num).src =
+        URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
